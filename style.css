@@ -1,0 +1,218 @@
+.carousel {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  --radius: 200px;
+  border-radius: 50%;
+  margin-top: 100px;
+}
+
+h1 {
+  margin: 50px;
+}
+
+p {
+  padding: 30px;
+  text-align: center;
+  max-width: 70%;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #4a2020, #430303, #150000);
+  color: rgb(218, 192, 192);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 95%;
+  border: 2px rgb(218, 192, 192) solid;
+  margin: 20px;
+}
+
+.carousel-item {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+}
+
+.carousel-item:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(0deg) translateX(var(--radius));
+}
+.carousel-item:nth-child(2) {
+  transform: translate(-50%, -50%) rotate(60deg) translateX(var(--radius));
+}
+.carousel-item:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(120deg) translateX(var(--radius));
+}
+.carousel-item:nth-child(4) {
+  transform: translate(-50%, -50%) rotate(180deg) translateX(var(--radius));
+}
+.carousel-item:nth-child(5) {
+  transform: translate(-50%, -50%) rotate(240deg) translateX(var(--radius));
+}
+.carousel-item:nth-child(6) {
+  transform: translate(-50%, -50%) rotate(300deg) translateX(var(--radius));
+}
+
+.carousel-item:nth-child(1) img {
+  transform: rotate(0deg);
+}
+.carousel-item:nth-child(2) img {
+  transform: rotate(-60deg);
+}
+.carousel-item:nth-child(3) img {
+  transform: rotate(-120deg);
+}
+.carousel-item:nth-child(4) img {
+  transform: rotate(-180deg);
+}
+.carousel-item:nth-child(5) img {
+  transform: rotate(-240deg);
+}
+.carousel-item:nth-child(6) img {
+  transform: rotate(-300deg);
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.deer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.deer-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid rgb(218, 192, 192);
+  border-radius: 4px;
+  background: #430303;
+  color: rgb(218, 192, 192);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.deer-button:hover,
+.deer-button:focus-visible {
+  background: #6a1717;
+}
+
+.deer-trigger {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.deer-button-b,
+.deer-trigger-a:checked ~ .deer-button-a,
+.deer-trigger-b:checked ~ .deer-button-b {
+  display: none;
+}
+
+.deer-trigger-a:checked ~ .deer-button-b,
+.deer-trigger-b:checked ~ .deer-button-a {
+  display: inline-block;
+}
+
+.deer-trigger-a:focus-visible ~ .deer-button-a,
+.deer-trigger-b:focus-visible ~ .deer-button-b {
+  outline: 2px solid rgb(218, 192, 192);
+  outline-offset: 3px;
+}
+
+.deer-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #150000;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.deer-trigger-a:checked ~ .deer-screen {
+  animation: deer-flash-a 0.2s linear forwards;
+}
+
+.deer-trigger-b:checked ~ .deer-screen {
+  animation: deer-flash-b 0.2s linear forwards;
+}
+
+.deer-screen img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+.deer-warning {
+  display: none;
+  margin: 12px 0 30px;
+  padding: 0;
+}
+
+.deer-trigger-a:checked ~ .deer-warning,
+.deer-trigger-b:checked ~ .deer-warning {
+  display: block;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+
+  animation: spin 60s linear infinite;
+}
+
+@keyframes deer-flash-a {
+  0%,
+  99% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes deer-flash-b {
+  0%,
+  99% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
